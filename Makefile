@@ -1,6 +1,6 @@
 PREFIX  := /usr/local
 CC      := cc
-CFLAGS  := -pedantic -Wall -Wno-deprecated-declarations -Os
+CFLAGS  := -std=gnu17 -pedantic -Wall -Wno-deprecated-declarations -Os
 LDFLAGS := -lX11
 
 # FreeBSD (uncomment)
@@ -24,6 +24,7 @@ blocks.h:
 
 clean:
 	rm -f *.o *.gch dwmblocks
+	rm blocks.h
 
 install: dwmblocks
 	mkdir -p ${DESTDIR}${PREFIX}/bin
